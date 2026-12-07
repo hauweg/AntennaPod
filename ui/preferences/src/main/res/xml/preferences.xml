@@ -52,6 +52,12 @@
             android:summary="@string/pref_parental_control_sum"
             android:icon="@drawable/ic_supervisor_account"/>
 
+    <Preference
+            android:key="prefScreenUpstreamVersion"
+            android:title="@string/pref_upstream_version_screen_title"
+            android:summary="@string/pref_upstream_version_screen_sum"
+            android:icon="@drawable/ic_refresh" />
+
     <PreferenceCategory
             android:key="project"
             android:title="@string/project_pref">

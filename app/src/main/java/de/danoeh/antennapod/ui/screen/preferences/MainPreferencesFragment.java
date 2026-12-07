@@ -136,6 +136,10 @@ public class MainPreferencesFragment extends AnimatedPreferenceFragment {
             }
             return true;
         });
+        findPreference("prefScreenUpstreamVersion").setOnPreferenceClickListener(preference -> {
+            ((PreferenceActivity) getActivity()).openScreen(R.xml.preferences_upstream_version);
+            return true;
+        });
     }
 
     // show the 'parental controls' preference if we're on a 'child' device (family link) or if it's a debug build
@@ -176,5 +180,7 @@ public class MainPreferencesFragment extends AnimatedPreferenceFragment {
         config.index(R.xml.preferences_swipe)
                 .addBreadcrumb(PreferenceActivity.getTitleOfPage(R.xml.preferences_user_interface))
                 .addBreadcrumb(PreferenceActivity.getTitleOfPage(R.xml.preferences_swipe));
+        config.index(R.xml.preferences_upstream_version)
+                .addBreadcrumb(PreferenceActivity.getTitleOfPage(R.xml.preferences_upstream_version));
     }
 }
