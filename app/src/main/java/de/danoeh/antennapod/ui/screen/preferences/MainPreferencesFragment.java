@@ -180,5 +180,7 @@ public class MainPreferencesFragment extends AnimatedPreferenceFragment {
         config.index(R.xml.preferences_swipe)
                 .addBreadcrumb(PreferenceActivity.getTitleOfPage(R.xml.preferences_user_interface))
                 .addBreadcrumb(PreferenceActivity.getTitleOfPage(R.xml.preferences_swipe));
+        config.index(R.xml.preferences_upstream_version)
+                .addBreadcrumb(PreferenceActivity.getTitleOfPage(R.xml.preferences_upstream_version));
     }
 }
