@@ -52,6 +52,18 @@
             android:summary="@string/pref_parental_control_sum"
             android:icon="@drawable/ic_supervisor_account"/>
 
+    <SwitchPreferenceCompat
+            android:key="prefUpstreamVersionCheck"
+            android:title="@string/pref_upstream_version_check_title"
+            android:summary="@string/pref_upstream_version_check_sum"
+            android:icon="@drawable/ic_search"
+            android:defaultValue="true" />
+
+    <Preference
+            android:key="prefUpstreamVersionCheckNow"
+            android:title="@string/pref_upstream_version_check_now"
+            android:icon="@drawable/ic_refresh" />
+
     <PreferenceCategory
             android:key="project"
             android:title="@string/project_pref">
@@ -75,18 +87,5 @@
             android:key="prefAbout"
             android:title="@string/about_pref"
             android:icon="@drawable/ic_info" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-            android:key="prefUpstreamVersionCategory"
-            android:title="@string/upstream_version_category">
-        <SwitchPreferenceCompat
-            android:key="prefUpstreamVersionCheck"
-            android:title="@string/pref_upstream_version_check_title"
-            android:summary="@string/pref_upstream_version_check_sum"
-            android:defaultValue="true" />
-        <Preference
-            android:key="prefUpstreamVersionCheckNow"
-            android:title="@string/pref_upstream_version_check_now" />
     </PreferenceCategory>
 </PreferenceScreen>
