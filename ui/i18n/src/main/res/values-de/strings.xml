@@ -990,4 +990,9 @@
     <string name="sleep_timer_motion_sensitivity_high">Hoch</string>
     <string name="pref_sleep_timer_motion_fade_title">Ausblenddauer (Sekunden)</string>
     <string name="pref_sleep_timer_motion_fade_sum">Die Lautstärke wird langsam verringert, bevor die Wiedergabe pausiert. Eine Bewegung stellt sie wieder her.</string>
+    <string name="add_single_episode_by_url">Einzelne Episode per Link hinzufügen</string>
+    <string name="single_episode_address">Link zur Episodenseite oder Audiodatei</string>
+    <string name="single_episodes_feed_title">Einzelne Episoden</string>
+    <string name="single_episode_added">Episode zur Warteschlange hinzugefügt</string>
+    <string name="single_episode_not_found">Unter diesem Link wurde keine Audiodatei gefunden</string>
 </resources>
