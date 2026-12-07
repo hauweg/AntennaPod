@@ -76,4 +76,17 @@
             android:title="@string/about_pref"
             android:icon="@drawable/ic_info" />
     </PreferenceCategory>
+
+    <PreferenceCategory
+            android:key="prefUpstreamVersionCategory"
+            android:title="@string/upstream_version_category">
+        <SwitchPreferenceCompat
+            android:key="prefUpstreamVersionCheck"
+            android:title="@string/pref_upstream_version_check_title"
+            android:summary="@string/pref_upstream_version_check_sum"
+            android:defaultValue="true" />
+        <Preference
+            android:key="prefUpstreamVersionCheckNow"
+            android:title="@string/pref_upstream_version_check_now" />
+    </PreferenceCategory>
 </PreferenceScreen>

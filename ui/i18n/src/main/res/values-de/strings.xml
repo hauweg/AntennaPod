@@ -1019,4 +1019,17 @@
     <string name="pref_parental_control_require_subscribe_title">Abonnements einschränken</string>
     <string name="pref_parental_control_require_subscribe_sum">Beim Abonnieren neuer Podcasts nach dem Passwort für die Kindersicherung fragen</string>
     <string name="pref_parental_control_set_password">Passwort festlegen</string>
+    <string name="upstream_version_category">Neue AntennaPod-Versionen</string>
+    <string name="pref_upstream_version_check_title">Nach neuen Versionen suchen</string>
+    <string name="pref_upstream_version_check_sum">Beim App-Start einmal täglich auf GitHub nach einer neuen offiziellen AntennaPod-Version suchen</string>
+    <string name="pref_upstream_version_check_now">Jetzt prüfen</string>
+    <string name="upstream_version_check_failed">Suche nach neuen Versionen fehlgeschlagen</string>
+    <string name="upstream_version_available">AntennaPod %1$s ist erschienen</string>
+    <string name="upstream_version_latest">AntennaPod %1$s ist die neueste Version</string>
+    <string name="upstream_version_installed">Installierte Version: %1$s\n\nÄnderungen:</string>
+    <string name="upstream_version_no_changes">Keine Änderungen angegeben</string>
+    <string name="upstream_version_copy_prompt">Prompt kopieren</string>
+    <string name="upstream_version_prompt_copied">Prompt kopiert</string>
+    <string name="upstream_version_skip">Überspringen</string>
+    <string name="upstream_version_prompt">Bitte übernimm AntennaPod %1$s aus dem offiziellen Repository in meinen Fork.\nBranch: feature/upstream-sync, erstellt von origin/fork-main.\nVorgehen: upstream (https://github.com/AntennaPod/AntennaPod.git) als Remote eintragen, upstream/master fetchen und mergen, Konflikte auflösen (bei Textdateien beide Seiten behalten), pushen und den Build \'Fork Debug APK\' prüfen. Installierte Version: %2$s.</string>
 </resources>

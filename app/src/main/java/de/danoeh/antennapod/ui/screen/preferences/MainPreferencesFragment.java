@@ -18,6 +18,7 @@ import de.danoeh.antennapod.ui.preferences.screen.AnimatedPreferenceFragment;
 import de.danoeh.antennapod.ui.preferences.screen.ParentalControlDialog;
 import de.danoeh.antennapod.ui.preferences.screen.about.AboutFragment;
 import de.danoeh.antennapod.ui.preferences.screen.bugreport.BugReportFragment;
+import de.danoeh.antennapod.ui.screen.upstream.UpstreamVersionChecker;
 
 
 public class MainPreferencesFragment extends AnimatedPreferenceFragment {
@@ -134,6 +135,10 @@ public class MainPreferencesFragment extends AnimatedPreferenceFragment {
             } else {
                 ((PreferenceActivity) getActivity()).openScreen(R.xml.preferences_parental_control);
             }
+            return true;
+        });
+        findPreference(UpstreamVersionChecker.PREF_CHECK_NOW).setOnPreferenceClickListener(preference -> {
+            UpstreamVersionChecker.checkNow(getActivity());
             return true;
         });
     }
