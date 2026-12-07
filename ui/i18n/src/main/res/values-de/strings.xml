@@ -1019,6 +1019,8 @@
     <string name="pref_parental_control_require_subscribe_title">Abonnements einschränken</string>
     <string name="pref_parental_control_require_subscribe_sum">Beim Abonnieren neuer Podcasts nach dem Passwort für die Kindersicherung fragen</string>
     <string name="pref_parental_control_set_password">Passwort festlegen</string>
+    <string name="pref_upstream_version_screen_title">Updates</string>
+    <string name="pref_upstream_version_screen_sum">Hinweis auf neue offizielle AntennaPod-Versionen</string>
     <string name="pref_upstream_version_check_title">Nach neuen Versionen suchen</string>
     <string name="pref_upstream_version_check_sum">Beim App-Start einmal täglich auf GitHub nach einer neuen offiziellen AntennaPod-Version suchen</string>
     <string name="pref_upstream_version_check_now">Jetzt prüfen</string>

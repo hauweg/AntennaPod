@@ -940,6 +940,8 @@
     <string name="single_episodes_feed_title">Single episodes</string>
     <string name="single_episode_added">Episode added to the queue</string>
     <string name="single_episode_not_found">No audio file found at this link</string>
+    <string name="pref_upstream_version_screen_title">Updates</string>
+    <string name="pref_upstream_version_screen_sum">Notice about new official AntennaPod versions</string>
     <string name="pref_upstream_version_check_title">Check for new versions</string>
     <string name="pref_upstream_version_check_sum">Once a day when the app starts, check GitHub for a new official AntennaPod release</string>
     <string name="pref_upstream_version_check_now">Check now</string>
