@@ -20,6 +20,7 @@ import de.danoeh.antennapod.activity.MainActivity;
 import de.danoeh.antennapod.event.PlayerStatusEvent;
 import de.danoeh.antennapod.event.playback.PlaybackPositionEvent;
 import de.danoeh.antennapod.event.playback.PlaybackServiceEvent;
+import de.danoeh.antennapod.model.feed.FeedMedia;
 import de.danoeh.antennapod.model.playback.MediaType;
 import de.danoeh.antennapod.model.playback.Playable;
 import de.danoeh.antennapod.playback.service.PlaybackController;
@@ -161,9 +162,14 @@ public class ExternalPlayerFragment extends Fragment {
         ((MainActivity) getActivity()).setPlayerVisible(true);
         txtvTitle.setText(media.getEpisodeTitle());
         feedName.setText(media.getFeedTitle());
-        onPositionObserverUpdate(new PlaybackPositionEvent(media.getPosition(), media.getDuration()));
         boolean isPlaying = PlaybackServiceInterface.isPlaying
                 && PlaybackPreferences.getCurrentPlayerStatus() == PlaybackPreferences.PLAYER_STATUS_PLAYING;
+        int position = media.getPosition();
+        if (!isPlaying && position == 0 && media instanceof FeedMedia && ((FeedMedia) media).getItem() != null
+                && ((FeedMedia) media).getItem().isPlayed()) {
+            position = media.getDuration();
+        }
+        onPositionObserverUpdate(new PlaybackPositionEvent(position, media.getDuration()));
         butPlay.setIsShowPlay(!isPlaying);
 
         RequestOptions options = new RequestOptions()
