@@ -18,6 +18,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import de.danoeh.antennapod.R;
+import de.danoeh.antennapod.event.QueueEvent;
 import de.danoeh.antennapod.model.feed.FeedItem;
 import de.danoeh.antennapod.model.feed.FeedItemFilter;
 import de.danoeh.antennapod.model.feed.FeedPreferences;
@@ -143,6 +144,11 @@ public class EpisodeTagFilterBar extends HorizontalScrollView {
         if (isFiltering()) {
             onSelectionChanged.run();
         }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onQueueChanged(QueueEvent event) {
+        refreshTags();
     }
 
     private void refreshTags() {

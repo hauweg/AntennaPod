@@ -140,11 +140,15 @@ public class EpisodeTagStorage extends SQLiteOpenHelper {
     }
 
     public synchronized List<String> getAllTags() {
+        LongList queueIds = DBReader.getQueueIDList();
         List<String> tags = new ArrayList<>();
-        try (Cursor cursor = getReadableDatabase().rawQuery("SELECT DISTINCT " + KEY_TAG + " FROM " + TABLE
+        try (Cursor cursor = getReadableDatabase().rawQuery("SELECT " + KEY_ITEM + ", " + KEY_TAG + " FROM " + TABLE
                 + " ORDER BY " + KEY_TAG + " COLLATE NOCASE", null)) {
             while (cursor.moveToNext()) {
-                tags.add(cursor.getString(0));
+                String tag = cursor.getString(1);
+                if (queueIds.contains(cursor.getLong(0)) && !tags.contains(tag)) {
+                    tags.add(tag);
+                }
             }
         }
         return tags;
