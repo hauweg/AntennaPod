@@ -267,7 +267,7 @@ public class AudioPlayerFragment extends Fragment implements
         }
         if (event.items.isEmpty()) {
             // The unread update event is sometimes abused to trigger UI updates
-            updatePosition(new PlaybackPositionEvent(currentMedia.getPosition(),
+            updatePosition(new PlaybackPositionEvent(getDisplayPosition(),
                     currentMedia.getDuration()));
         }
     }
@@ -287,7 +287,7 @@ public class AudioPlayerFragment extends Fragment implements
             }
             showTimeLeft = !showTimeLeft;
             UserPreferences.setShowRemainTimeSetting(showTimeLeft);
-            updatePosition(new PlaybackPositionEvent(currentMedia.getPosition(),
+            updatePosition(new PlaybackPositionEvent(getDisplayPosition(),
                     currentMedia.getDuration()));
         });
     }
@@ -328,13 +328,23 @@ public class AudioPlayerFragment extends Fragment implements
         if (currentMedia == null) {
             return;
         }
-        updatePosition(new PlaybackPositionEvent(currentMedia.getPosition(), currentMedia.getDuration()));
+        updatePosition(new PlaybackPositionEvent(getDisplayPosition(), currentMedia.getDuration()));
         updatePlaybackSpeedButton(new SpeedChangedEvent(PlaybackSpeedUtils.getCurrentPlaybackSpeed(currentMedia)));
         setChapterDividers();
         setupOptionsMenu();
         boolean isPlaying = PlaybackServiceInterface.isPlaying
                 && PlaybackPreferences.getCurrentPlayerStatus() == PlaybackPreferences.PLAYER_STATUS_PLAYING;
         butPlay.setIsShowPlay(!isPlaying);
+    }
+
+    private int getDisplayPosition() {
+        boolean isPlaying = PlaybackServiceInterface.isPlaying
+                && PlaybackPreferences.getCurrentPlayerStatus() == PlaybackPreferences.PLAYER_STATUS_PLAYING;
+        if (!isPlaying && currentMedia.getPosition() == 0
+                && currentMedia.getItem() != null && currentMedia.getItem().isPlayed()) {
+            return currentMedia.getDuration();
+        }
+        return currentMedia.getPosition();
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

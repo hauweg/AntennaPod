@@ -98,6 +98,7 @@ public class Media3PlaybackService extends MediaLibraryService {
     private String playedMediaId = null;
     private int playbackStartPosition = -1;
     private int playedDurationCountedUntil = -1;
+    private FeedMedia deferredDeleteMedia = null;
     private SleepTimer sleepTimer;
     @Nullable
     private LoudnessEnhancer loudnessEnhancer = null;
@@ -398,6 +399,9 @@ public class Media3PlaybackService extends MediaLibraryService {
             PlaybackServiceInterface.isPlaying = !Util.shouldShowPlayButton(player);
             if (isPlaying && player.getCurrentMediaItem() != null) {
                 playedMediaId = player.getCurrentMediaItem().mediaId;
+                if (deferredDeleteMedia != null && String.valueOf(deferredDeleteMedia.getId()).equals(playedMediaId)) {
+                    deferredDeleteMedia = null;
+                }
                 saveCurrentPosition();
             }
             if (PlaybackServiceInterface.isPlaying) {
@@ -447,6 +451,7 @@ public class Media3PlaybackService extends MediaLibraryService {
                     handlePlaybackEnded();
                 } else {
                     currentPlayable = null;
+                    runDeferredDelete();
                 }
             } else {
                 ensureCurrentMediaLoaded();
@@ -487,6 +492,7 @@ public class Media3PlaybackService extends MediaLibraryService {
             queueLoaderDisposable = null;
         }
         saveCurrentPosition();
+        runDeferredDelete();
         if (loudnessEnhancer != null) {
             loudnessEnhancer.release();
             loudnessEnhancer = null;
@@ -623,6 +629,9 @@ public class Media3PlaybackService extends MediaLibraryService {
                 PlaybackServiceInterface.isPlaying ? PlayerStatus.PLAYING : PlayerStatus.PAUSED,
                 currentPlayable.getPosition(), currentPlayable.getDuration(), speed);
         Schedulers.io().scheduleDirect(() -> WidgetUpdater.updateWidget(this, widgetState));
+        if (deferredDeleteMedia != null && deferredDeleteMedia.getId() != media.getId()) {
+            runDeferredDelete();
+        }
     }
 
     private void updatePlaybackPreferences() {
@@ -698,7 +707,11 @@ public class Media3PlaybackService extends MediaLibraryService {
                         || (action == FeedPreferences.AutoDeleteAction.GLOBAL && autoDeleteEnabledGlobally);
                 if (shouldAutoDelete && (!item.isTagged(FeedItem.TAG_FAVORITE)
                         || !UserPreferences.shouldFavoriteKeepEpisode())) {
-                    DBWriter.deleteFeedMediaOfItem(this, media);
+                    if (ended && !playingNext) {
+                        deferredDeleteMedia = media;
+                    } else {
+                        DBWriter.deleteFeedMediaOfItem(this, media);
+                    }
                 }
             }
         }
@@ -811,12 +824,17 @@ public class Media3PlaybackService extends MediaLibraryService {
             sleepTimer.episodeFinishedPlayback();
             if (!sleepTimer.shouldContinueToNextEpisode()) {
                 updateDatabaseAfterPlayback(media, playbackStartPosition, true, false, false);
-                player.stop();
-                player.clearMediaItems();
-                PlaybackPreferences.writeNoMediaPlaying();
-                EventBus.getDefault().post(
-                        new PlaybackServiceEvent(PlaybackServiceEvent.Action.SERVICE_SHUT_DOWN));
-                EventBus.getDefault().post(new PlayerStatusEvent());
+                AndroidSchedulers.mainThread().scheduleDirect(() -> {
+                    if (player == null || keepEndedEpisode(media)) {
+                        return;
+                    }
+                    player.stop();
+                    player.clearMediaItems();
+                    PlaybackPreferences.writeNoMediaPlaying();
+                    EventBus.getDefault().post(
+                            new PlaybackServiceEvent(PlaybackServiceEvent.Action.SERVICE_SHUT_DOWN));
+                    EventBus.getDefault().post(new PlayerStatusEvent());
+                });
                 return;
             }
         }
@@ -845,7 +863,8 @@ public class Media3PlaybackService extends MediaLibraryService {
         int startPosition = playbackStartPosition;
         queueLoaderDisposable = Maybe.fromCallable(() -> {
             FeedItem nextItem = DBReader.getNextInQueue(item);
-            boolean hasNext = nextItem != null && nextItem.getMedia() != null;
+            boolean hasNext = nextItem != null && nextItem.getMedia() != null
+                    && (!ended || UserPreferences.isFollowQueue());
             updateDatabaseAfterPlayback(media, startPosition, ended, wasSkipped, hasNext);
             if (hasNext) {
                 return new Pair<>(nextItem.getMedia(),
@@ -869,6 +888,9 @@ public class Media3PlaybackService extends MediaLibraryService {
                         },
                         error -> Log.e(TAG, "Failed to load next queue item", error),
                         () -> {
+                            if (ended && keepEndedEpisode(media)) {
+                                return;
+                            }
                             currentPlayable = null;
                             player.stop();
                             player.clearMediaItems();
@@ -880,6 +902,29 @@ public class Media3PlaybackService extends MediaLibraryService {
                                 EventBus.getDefault().post(new MessageEvent(getString(R.string.no_following_in_queue)));
                             }
                         });
+    }
+
+    private boolean keepEndedEpisode(FeedMedia media) {
+        if (player.getCurrentMediaItem() == null
+                || !String.valueOf(media.getId()).equals(player.getCurrentMediaItem().mediaId)) {
+            runDeferredDelete();
+            return false;
+        }
+        player.pause();
+        currentPlayable = media;
+        playedMediaId = null;
+        playbackStartPosition = 0;
+        playedDurationCountedUntil = -1;
+        updatePlaybackPreferences();
+        EventBus.getDefault().post(new PlayerStatusEvent());
+        return true;
+    }
+
+    private void runDeferredDelete() {
+        if (deferredDeleteMedia != null) {
+            DBWriter.deleteFeedMediaOfItem(this, deferredDeleteMedia);
+            deferredDeleteMedia = null;
+        }
     }
 
     @UnstableApi
